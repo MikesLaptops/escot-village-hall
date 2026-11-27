@@ -1,0 +1,311 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Escot Village Hall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /*
+    Layout: a long parish-noticeboard scroll — a green "board" hero, then paper-white
+    sections separated by hairlines, with small facts shown as pinned notice cards.
+  */
+  :root{
+    --bg:#f2efe3;
+    --paper:#fbf9f1;
+    --ink:#272418;
+    --muted:#6e6a59;
+    --line:#ddd7c4;
+    --green:#2f4a3b;
+    --green-ink:#eef1ea;
+    --gold:#b98a2e;
+    --red:#8a3b2d;
+    --display:'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --body:'Source Sans 3', system-ui, sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#17190f;
+      --paper:#1f2216;
+      --ink:#e9e5d4;
+      --muted:#a19c87;
+      --line:#34362a;
+      --green:#8fb79d;
+      --green-ink:#121710;
+      --gold:#d9ad5c;
+      --red:#d98a77;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17190f; --paper:#1f2216; --ink:#e9e5d4; --muted:#a19c87; --line:#34362a;
+    --green:#8fb79d; --green-ink:#121710; --gold:#d9ad5c; --red:#d98a77;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.55;
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+  }
+  img{max-width:100%}
+  h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+  /* ---------- hero ---------- */
+  .hero-band{
+    background:var(--green);
+    color:var(--green-ink);
+    margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px))) 0 calc(-1 * max(16px, env(safe-area-inset-right,0px)));
+    padding-block:4.2rem 3rem;
+  }
+  .hero-inner{
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+    max-width:1040px;margin:0 auto;
+  }
+  nav.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+  .brandmark{display:flex;align-items:center;gap:.65rem}
+  .brandmark span{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.01em}
+  .navlinks{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.92rem}
+  .navlinks a{text-decoration:none;opacity:.88;border-bottom:1px solid transparent}
+  .navlinks a:hover{opacity:1;border-color:currentColor}
+  .hero-title{font-size:clamp(2.3rem,6vw,3.6rem);font-weight:600;line-height:1.05;max-width:16ch}
+  .hero-sub{margin-top:1.1rem;max-width:46ch;font-size:1.08rem;opacity:.92}
+  .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+  .btn{
+    font-family:var(--body);font-weight:600;font-size:.92rem;
+    padding:.75rem 1.3rem;border-radius:3px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;display:inline-block;
+  }
+  .btn-solid{background:var(--gold);color:#241a06}
+  .btn-outline{border-color:currentColor;color:inherit;background:transparent}
+  .hero-locus{margin-top:2.4rem;font-family:var(--mono);font-size:.82rem;opacity:.8;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+
+  /* ---------- facts strip ---------- */
+  .facts{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);margin-top:-1px;
+  }
+  .fact{background:var(--paper);padding:1.1rem 1rem;text-align:center}
+  .fact b{display:block;font-family:var(--mono);font-size:1.5rem;color:var(--green)}
+  .fact small{color:var(--muted);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+
+  /* ---------- sections ---------- */
+  section{padding-block:3.4rem}
+  section + section{border-top:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .section-head h2{font-size:1.7rem;font-weight:600}
+  .grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem}
+  @media (max-width:720px){ .grid-2{grid-template-columns:1fr} }
+  .lede{font-size:1.08rem;max-width:62ch}
+  .pullquote{
+    font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.4;
+    border-left:3px solid var(--gold);padding-left:1.1rem;color:var(--ink);margin-top:1.4rem;max-width:40ch;
+  }
+  .pullquote cite{display:block;margin-top:.6rem;font-family:var(--body);font-style:normal;font-size:.8rem;color:var(--muted)}
+
+  /* pinned notice cards */
+  .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.3rem;margin-top:.4rem}
+  .notice{
+    position:relative;background:var(--paper);border:1px solid var(--line);
+    padding:1.3rem 1.1rem 1.1rem;min-width:0;
+  }
+  .notice::before{
+    content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    width:16px;height:16px;border-radius:50%;background:var(--red);
+    box-shadow:0 2px 3px rgba(0,0,0,.25);
+  }
+  .notice h3{font-size:1.02rem;font-weight:600;margin-bottom:.4rem}
+  .notice p{color:var(--muted);font-size:.92rem}
+
+  table.info{width:100%;border-collapse:collapse;font-size:.95rem}
+  table.info td{padding:.55rem 0;border-top:1px solid var(--line);vertical-align:top}
+  table.info td:first-child{color:var(--muted);width:11rem;font-size:.82rem;letter-spacing:.03em;text-transform:uppercase;padding-right:1rem}
+
+  .appeal{background:var(--paper);border:1px solid var(--line);padding:1.8rem;display:grid;gap:1.2rem;grid-template-columns:1fr auto;align-items:center}
+  @media (max-width:640px){ .appeal{grid-template-columns:1fr} }
+  .appeal h2{font-size:1.4rem}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;background:var(--red);color:#fbf4f1;padding:.25rem .55rem;margin-bottom:.7rem}
+
+  .committee{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem 1.4rem;margin-top:1.2rem}
+  .person{font-size:.92rem}
+  .person b{display:block;font-weight:600}
+  .person small{color:var(--muted)}
+
+  .contact-card{background:var(--paper);border:1px solid var(--line);padding:1.6rem}
+  .contact-row{display:flex;gap:.8rem;align-items:flex-start;padding-block:.55rem}
+  .contact-row + .contact-row{border-top:1px solid var(--line)}
+  .contact-row .k{width:5rem;flex:none;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;padding-top:.15rem}
+  .contact-row .v{font-size:.98rem}
+  .copybtn{font-family:var(--mono);font-size:.76rem;border:1px solid var(--line);background:transparent;color:var(--muted);padding:.15rem .5rem;margin-left:.5rem;cursor:pointer;border-radius:2px}
+  .copybtn:hover{color:var(--ink);border-color:var(--ink)}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
+  .gallery .slot{
+    aspect-ratio:4/3;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:.78rem;text-align:center;padding:.6rem;
+  }
+
+  footer{padding-block:2.4rem 3rem;border-top:1px solid var(--line)}
+  .foot-grid{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+  .foot-grid strong{color:var(--ink)}
+  .sources{margin-top:1.4rem;font-size:.76rem;color:var(--muted);max-width:68ch;line-height:1.6}
+</style>
+
+<div class="hero-band">
+  <div class="hero-inner">
+    <nav class="top">
+      <div class="brandmark">
+        <svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M6 44V22L24 6l18 16v22H6Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M20 44V28h8v16" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+        <span>Escot Village Hall</span>
+      </div>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#hire">Hire the hall</a>
+        <a href="#appeal">Repairs appeal</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="eyebrow">Parish of Escot &middot; Taleford &middot; East Devon</div>
+    <h1 class="hero-title">A village hall for Escot and Taleford since 1962</h1>
+    <p class="hero-sub">Once the school for children on the Escot estate, now the parish's community hall — hired out for weddings, wakes, gymkhanas, jumble sales and harvest festivals, and kept going entirely by hall hire and local fundraising.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#hire">Enquire about hire</a>
+      <a class="btn btn-outline" href="#appeal">Support the repairs appeal</a>
+    </div>
+    <div class="hero-locus">
+      <span>Gosford Lane, Taleford, Ottery St Mary, Devon EX11 1NE</span>
+      <span>&middot;</span>
+      <span>Registered charity 300825</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact"><b>51</b><small>Capacity</small></div>
+    <div class="fact"><b>51</b><small>Car park spaces</small></div>
+    <div class="fact"><b>1962</b><small>Charity registered</small></div>
+    <div class="fact"><b>5</b><small>Trustees</small></div>
+  </div>
+
+  <section id="about">
+    <div class="grid-2">
+      <div>
+        <div class="eyebrow">About the hall</div>
+        <h2 style="margin-top:.5rem">From estate schoolroom to parish hall</h2>
+        <p class="lede" style="margin-top:1rem">Escot Village Hall began life as the school for children living on the Escot estate. It's since been run for well over sixty years by a small committee of volunteer trustees as a registered charity, serving the parish of Escot and the surrounding area around Taleford, under the name <strong>Escot Village Hall Management Committee</strong>.</p>
+        <p class="lede" style="margin-top:1rem">There's a small kitchen for tea and coffee, parking for around 51 cars, and room inside for about 51 people — enough for a wedding reception, a wake, a jumble sale, a gymkhana supper or a harvest festival, which is roughly the spread of what actually goes on here through the year.</p>
+        <blockquote class="pullquote">&ldquo;A vital community centre&rdquo;<cite>— Great British Life, on Escot Village Hall</cite></blockquote>
+      </div>
+      <div>
+        <div class="eyebrow">What the hall is used for</div>
+        <div class="board" style="grid-template-columns:1fr;margin-top:1rem">
+          <div class="notice"><h3>Weddings &amp; wakes</h3><p>Receptions and gatherings for the community it serves.</p></div>
+          <div class="notice"><h3>Gymkhanas &amp; fetes</h3><p>Reflecting Escot's rural, equestrian corner of East Devon.</p></div>
+          <div class="notice"><h3>Jumble sales &amp; harvest festivals</h3><p>Long-running parish traditions, held here every year.</p></div>
+          <div class="notice"><h3>Wellbeing &amp; social groups</h3><p>Regular groups using the hall to meet and stay connected.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hire">
+    <div class="section-head">
+      <h2>Hire the hall</h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p class="lede">The hall is available to hire for parties, meetings, fundraisers and community events. For current availability and hire charges, get in touch directly with the hall's booking contact below — rates aren't published here, so please ask.</p>
+        <table class="info" style="margin-top:1.4rem">
+          <tr><td>Capacity</td><td>Around 51 people</td></tr>
+          <tr><td>Parking</td><td>On-site, around 51 spaces</td></tr>
+          <tr><td>Kitchen</td><td>Small kitchen — tea and coffee facilities</td></tr>
+          <tr><td>Licence</td><td>Premises licence held since 2005</td></tr>
+        </table>
+      </div>
+      <div class="contact-card">
+        <div class="eyebrow">Booking enquiries</div>
+        <p style="margin-top:.6rem;font-family:var(--display);font-size:1.2rem;font-weight:600">Chris Surridge</p>
+        <div class="contact-row"><div class="k">Phone</div><div class="v mono">01404 758694</div></div>
+        <div class="contact-row"><div class="k">Email</div><div class="v mono" style="word-break:break-all">christine.surridge@icloud.com</div></div>
+        <p style="margin-top:1rem;font-size:.82rem;color:var(--muted)">Please call or email to check availability before travelling or confirming a date — this is a small volunteer-run hall, so a reply may take a day or two.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="appeal">
+    <div class="appeal">
+      <div>
+        <span class="tag">Repairs appeal</span>
+        <h2>The hall needs your help</h2>
+        <p style="margin-top:.6rem;max-width:56ch">Escot Village Hall is funded entirely through hall hire and fundraising — there's no other income. The building is currently in urgent need of repairs and upgrades, and every booking and every fundraiser genuinely keeps it standing for the next one.</p>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--muted)">Recent example: a pre-loved &amp; upcycled fashion night was held in aid of the hall and Recycling In Ottery (RIO), organised locally by Gina Mallett.</p>
+      </div>
+      <a class="btn btn-solid" href="#contact">Find out how to help</a>
+    </div>
+  </section>
+
+  <section id="committee">
+    <div class="section-head"><h2>The committee</h2></div>
+    <p class="lede">Escot Village Hall is run entirely by volunteer trustees as a registered charity (no. 300825).</p>
+    <div class="committee">
+      <div class="person"><b>David Sumner</b><small>Trustee</small></div>
+      <div class="person"><b>Guy Hayden</b><small>Trustee</small></div>
+      <div class="person"><b>Jane Hayden</b><small>Trustee</small></div>
+      <div class="person"><b>Christine Surridge</b><small>Trustee</small></div>
+      <div class="person"><b>Susan Hansford</b><small>Trustee</small></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-head"><h2>Gallery</h2></div>
+    <p class="lede" style="margin-bottom:1.2rem">Photos of the hall are on their way and will go here.</p>
+    <div class="gallery">
+      <div class="slot">Photo coming soon</div>
+      <div class="slot">Photo coming soon</div>
+      <div class="slot">Photo coming soon</div>
+      <div class="slot">Photo coming soon</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head"><h2>Visit &amp; contact</h2></div>
+    <div class="grid-2">
+      <div class="contact-card">
+        <div class="contact-row"><div class="k">Address</div><div class="v">Gosford Lane, Taleford,<br>Ottery St Mary, Devon, EX11 1NE</div></div>
+        <div class="contact-row"><div class="k">Phone</div><div class="v mono">01404 758694</div></div>
+        <div class="contact-row"><div class="k">Email</div><div class="v mono" style="word-break:break-all">christine.surridge@icloud.com</div></div>
+        <div class="contact-row"><div class="k">Charity no.</div><div class="v mono">300825</div></div>
+      </div>
+      <div>
+        <div class="eyebrow">Serves</div>
+        <p class="lede" style="margin-top:.6rem">The parish of Escot and its immediate vicinity, in East Devon — including the hamlet of Taleford, on the Escot estate near Ottery St Mary.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><strong>Escot Village Hall</strong><br>Gosford Lane, Taleford, Ottery St Mary, EX11 1NE</div>
+      <div>Run by Escot Village Hall Management Committee<br>Registered charity no. 300825</div>
+    </div>
+    <p class="sources">Details on this page are drawn from public sources — the Charity Commission register, East Devon District Council's licensing register, the Devon Village Halls asset map and local press — and may not be fully up to date. Please contact the hall directly to confirm hire rates, availability and current committee details.</p>
+  </div>
+</footer>
