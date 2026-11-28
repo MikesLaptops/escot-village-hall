@@ -1,4 +1,5 @@
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escot Village Hall</title>
 <style>
   :root{
@@ -43,9 +44,13 @@
   header.site nav a:hover{text-decoration:underline}
   section{margin-bottom:2.6rem}
   section > h2{border-bottom:1px solid var(--line);padding-bottom:.4rem;margin-bottom:1rem}
-  table.plain{border-collapse:collapse;width:100%;font-size:.96rem;margin-bottom:1rem}
-  table.plain td{padding:.4rem .6rem .4rem 0;border-top:1px solid var(--line);vertical-align:top}
-  table.plain td:first-child{color:var(--muted);width:9rem}
+  .facts{margin-bottom:1rem;border-top:1px solid var(--line)}
+  .facts .row{
+    display:flex; flex-wrap:wrap; gap:.2rem 1rem;
+    padding:.6rem 0; border-bottom:1px solid var(--line);
+  }
+  .facts .row .label{flex:0 0 9rem; color:var(--muted); font-size:.9rem}
+  .facts .row .value{flex:1 1 16rem; min-width:0}
   .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
   .gallery figure{margin:0}
   .gallery img{border:1px solid var(--line);width:100%;height:160px;object-fit:cover}
@@ -54,16 +59,20 @@
   footer{border-top:1px solid var(--line);padding-top:1.2rem;font-size:.82rem;color:var(--muted)}
   footer p{max-width:70ch}
 
-  @media (max-width:480px){
+  @media (max-width:560px){
+    .wrap{padding-block:1.4rem 2.2rem}
     body{font-size:16px}
-    h1{font-size:1.6rem}
-    h2{font-size:1.25rem}
-    table.plain, table.plain tbody, table.plain tr, table.plain td{display:block;width:auto}
-    table.plain tr{border-top:1px solid var(--line);padding:.5rem 0}
-    table.plain td{border-top:none;padding:.1rem 0}
-    table.plain td:first-child{color:var(--muted);font-size:.85rem}
-    .gallery{grid-template-columns:repeat(2,1fr);gap:.7rem}
-    .gallery img{height:110px}
+    h1{font-size:1.5rem}
+    h2{font-size:1.2rem}
+    header.site nav{gap:.5rem 1rem; font-size:1rem}
+    header.site nav a{display:inline-block; padding:.2rem 0}
+    section{margin-bottom:2rem}
+    .facts .row{flex-direction:column; gap:.15rem; padding:.55rem 0}
+    .facts .row .label{font-size:.82rem; flex:0 0 auto}
+    .facts .row .value{font-size:1rem; flex:0 0 auto}
+    .gallery{grid-template-columns:repeat(2,1fr);gap:.6rem .7rem}
+    .gallery img{height:120px}
+    .gallery figcaption{font-size:.78rem}
   }
 </style>
 
@@ -84,12 +93,12 @@
     <h2>About the hall</h2>
     <p>Escot Village Hall began as the school for children living on the Escot estate. It's been run since 1962 by a committee of volunteer trustees as a registered charity (no. 300825), serving the parish of Escot and the surrounding area around Taleford.</p>
     <p>It's used for weddings, wakes, gymkhanas, jumble sales, jubilees and harvest festivals, as well as regular wellbeing and social groups.</p>
-    <table class="plain">
-      <tr><td>Capacity</td><td>Around 51 people</td></tr>
-      <tr><td>Parking</td><td>On site, around 51 spaces</td></tr>
-      <tr><td>Kitchen</td><td>Small kitchen with cooker, fridge and kettles</td></tr>
-      <tr><td>Charity no.</td><td>300825, registered 1962</td></tr>
-    </table>
+    <div class="facts">
+      <div class="row"><div class="label">Capacity</div><div class="value">Around 51 people</div></div>
+      <div class="row"><div class="label">Parking</div><div class="value">On site, around 51 spaces</div></div>
+      <div class="row"><div class="label">Kitchen</div><div class="value">Small kitchen with cooker, fridge and kettles</div></div>
+      <div class="row"><div class="label">Charity no.</div><div class="value">300825, registered 1962</div></div>
+    </div>
   </section>
 
   <section id="hire">
@@ -125,12 +134,12 @@
 
   <section id="contact">
     <h2>Visit and contact</h2>
-    <table class="plain">
-      <tr><td>Address</td><td>Gosford Lane, Taleford, Ottery St Mary, Devon, EX11 1NE</td></tr>
-      <tr><td>Booking contact</td><td>Chris Surridge</td></tr>
-      <tr><td>Phone</td><td>01404 758694</td></tr>
-      <tr><td>Email</td><td>christine.surridge@icloud.com</td></tr>
-    </table>
+    <div class="facts">
+      <div class="row"><div class="label">Address</div><div class="value">Gosford Lane, Taleford, Ottery St Mary, Devon, EX11 1NE</div></div>
+      <div class="row"><div class="label">Booking contact</div><div class="value">Chris Surridge</div></div>
+      <div class="row"><div class="label">Phone</div><div class="value">01404 758694</div></div>
+      <div class="row"><div class="label">Email</div><div class="value">christine.surridge@icloud.com</div></div>
+    </div>
     <p style="font-size:.9rem;color:var(--muted)">This is a small volunteer-run hall, so please allow a day or two for a reply.</p>
   </section>
 
