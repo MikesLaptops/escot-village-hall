@@ -1,33 +1,30 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Escot Village Hall</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#ffffff;
-    --fg:#1a1a1a;
-    --muted:#55554f;
-    --line:#d9d7cd;
-    --link:#1d4e2e;
-    --bg-alt:#f4f2ea;
+    --fg:#000000;
+    --muted:#595959;
+    --line:#cccccc;
+    --link:#0563c1;
+    --bg-alt:#f2f2f2;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#17181a; --fg:#e8e7e1; --muted:#b2b0a4; --line:#3a3a35; --link:#8fcf9f; --bg-alt:#1f2120;
+      --bg:#000000; --fg:#ffffff; --muted:#bfbfbf; --line:#595959; --link:#6fa8dc; --bg-alt:#1a1a1a;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#17181a; --fg:#e8e7e1; --muted:#b2b0a4; --line:#3a3a35; --link:#8fcf9f; --bg-alt:#1f2120;
+    --bg:#000000; --fg:#ffffff; --muted:#bfbfbf; --line:#595959; --link:#6fa8dc; --bg-alt:#1a1a1a;
     color-scheme: dark;
   }
 
   *{box-sizing:border-box}
   body{
     background:var(--bg); color:var(--fg);
-    font-family:'Source Sans 3', Arial, sans-serif;
+    font-family:Calibri, Arial, sans-serif;
     font-size:17px; line-height:1.55;
     padding-left:max(16px, env(safe-area-inset-left,0px));
     padding-right:max(16px, env(safe-area-inset-right,0px));
@@ -56,6 +53,18 @@
   .notebox{background:var(--bg-alt);border:1px solid var(--line);padding:1rem 1.2rem;font-size:.95rem}
   footer{border-top:1px solid var(--line);padding-top:1.2rem;font-size:.82rem;color:var(--muted)}
   footer p{max-width:70ch}
+
+  @media (max-width:480px){
+    body{font-size:16px}
+    h1{font-size:1.6rem}
+    h2{font-size:1.25rem}
+    table.plain, table.plain tbody, table.plain tr, table.plain td{display:block;width:auto}
+    table.plain tr{border-top:1px solid var(--line);padding:.5rem 0}
+    table.plain td{border-top:none;padding:.1rem 0}
+    table.plain td:first-child{color:var(--muted);font-size:.85rem}
+    .gallery{grid-template-columns:repeat(2,1fr);gap:.7rem}
+    .gallery img{height:110px}
+  }
 </style>
 
 <div class="wrap">
